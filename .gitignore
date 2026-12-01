@@ -1,0 +1,70 @@
+# Private membership data - never commit (contains names, emails, phones, home towns)
+Membership*.csv
+Membership*.csv.bak
+*.xlsx
+
+# HamQTH raw cache + credentials (contains operator names, QTHs, addresses)
+hamqth_cache.json
+.hamqth_token.json
+*.key
+token
+
+# GIS caches / large downloads
+*.sqlite3
+*.gpkg-*
+data/raw/
+cache/
+tmp/
+__pycache__/
+*.pyc
+.qgis/
+*.qgs~
+*.qgz~
+.DS_Store
+
+# operator contact data for EOC outreach - never commit
+*_private.*
+data/outreach*
+
+# QRZ callbook cache - callbook data + operator identities, never commit
+qrz_cache.json
+tools/testdata/private_*
+
+# never store credentials in the repo
+.credentials*
+*.credentials
+
+# ---- 2026-11-25: files holding TRUE (unfuzzed) coordinates, never publish ----
+data/location_source_report.csv
+data/callsign_list.txt
+
+# ---- 2026-11-26: generated rewrite needles (member PII), never commit ----
+privacy-replacements.txt
+*needles*.txt
+
+# ---- 2026-11-28: print scratch intermediates (lesson: a partial render left a
+# _scratch_*.png in the QA-scanned proof dir and the gate counted it as a deliverable) ----
+print/scratch/_scratch_*.png
+print/scratch/*.bak
+print/preview/page1_branchB_test.pdf
+
+# ---- 2026-11-29: bulk scratch rasters (78 MB across two directories). The scripts
+# that make them are committed; the pixels are regenerable and the decisive crops are
+# copied to print/preview/ when a document cites them ----
+print/scratch/counts/
+print/scratch/render_dpi/
+
+# ---- 2026-11-30: scratch rasters are regenerable, the scripts that make them are
+# committed. Any image a shipped document cites lives in print/preview/ or
+# print/evidence/, never here (qa_map 9a catches a citation whose file is gone). ----
+print/scratch/*.png
+print/scratch/*.pdf
+print/scratch/*.jpg
+print/preview/onecol_page_3_Adams.png
+print/preview/onecol_page_4_Perry.png
+print/preview/onecol_page_5_York.png
+
+# The operator point layer carries one row per member. It is built locally from the
+# roster and is not published, even though every position in it is fuzzed.
+data/operators_public.csv
+data/operators_public.geojson

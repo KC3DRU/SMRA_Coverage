@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Project-local provider description for the SMRA coverage map (smraMap).
+  NOT a QGIS-native file format - QGIS 3.44 has no ".provider" registry file, so this XML is
+  the project's own machine-readable record of a verified online endpoint.
+  Every number in <verification> is the measured response of a request made from this machine
+  on 2026-11-25 (curl, no caching), see gis/PROVENANCE.md.
+-->
+<provider schema="smraMap/provider-1.0" id="usgs-tnm-topo-wmts"
+          generated="2026-11-25T15:59:09-05:00">
+
+  <name>USGS The National Map - USGS Topo basemap (WMTS)</name>
+  <content>Multi-scale topographic reference raster: boundaries, geographic names,
+    transportation, contours, hydrography, land cover, shaded relief, bathymetry.
+    This is what to put under the SMRA repeater/coverage polygons.</content>
+  <availability>ONLINE OVERLAY ONLY - NOT AVAILABLE OFFLINE</availability>
+  <authority>U.S. Geological Survey, The National Map</authority>
+  <attribution>Base map: U.S. Geological Survey, The National Map (basemap.nationalmap.gov)</attribution>
+  <attribution_note>
+    The GetCapabilities document served no ows:Fees or ows:AccessConstraints elements
+    (measured, 2026-11-25). USGS topographic products are normally public domain with
+    acknowledgment; the wording above is this project's own and the USGS use-policy page
+    was not re-read in this session - confirm it before printing for the County EOC.
+  </attribution_note>
+
+  <service role="primary" type="OGC WMTS 1.0.0"
+           url="https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/WMTS/1.0.0/WMTSCapabilities.xml"/>
+
+  <layer id="USGSTopo" title="USGSTopo" format="image/jpeg" style="default"
+         tilematrixsets="default028mm GoogleMapsCompatible" tiles="256x256" dpi="96"
+         crs="EPSG:3857 (EPSG:102100) - QGIS reprojects on the fly"
+         scales="1:5,916,575,276 down to 1:9,028"/>
+
+  <verification date="2026-11-25" tool="curl, this machine">
+    <check what="service directory" request="GET https://basemap.nationalmap.gov/arcgis/rest/services?f=json"
+           http_status="200" bytes="242"
+           result="folders=['Utilities']; services=USGSHydroCached, USGSImageryOnly, USGSShadedReliefOnly, USGSTopo"/>
+    <check what="GetCapabilities (WMTS)"
+           request="GET https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/WMTS/1.0.0/WMTSCapabilities.xml"
+           http_status="200" bytes="17339"/>
+    <check what="GetTile over south-central PA, z=12 row=1551 col=1172"
+           request="GET .../WMTS?service=WMTS&amp;version=1.0.0&amp;request=GetTile&amp;layer=USGSTopo&amp;style=default&amp;tilematrixset=default028mm&amp;format=image/jpeg&amp;TileMatrix=12&amp;TileRow=1551&amp;TileCol=1172"
+           http_status="200" bytes="26206" result="JPEG 256x256, 15,091 distinct colours (PIL) = real map content, not a blank tile"/>
+    <check what="USGSImageryTopo (mentioned in older forum posts)"
+           request="GET https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer?f=json"
+           http_status="200" bytes="92" result="ArcGIS error JSON: 'Service USGSImageryTopo/MapServer not found' - do not use"/>
+    <check what="legacy scanned 1:24k DRG WMS"
+           request="GET https://raster.nationalmap.gov/arcgis/services/DRG/TNM_Digital_Raster_Graphics/MapServer/WMSServer?request=GetCapabilities&amp;service=WMS"
+           http_status="000" result="connection timed out after 45 s - retired; no live WMS of scanned 1:24k quadrangles was found"/>
+    <check what="TNM S3 staging bucket path for DRQG" request="GET https://prd-tnm.s3.amazonaws.com/StagedMaps/DRQG/"
+           http_status="404"/>
+    <check what="old viewer host" request="https://viewer.nationalmap.gov/tnm/"
+           http_status="000" result="DNS does not resolve"/>
+  </verification>
+
+  <offline_fallback>
+    A raster basemap cannot be carried in data/boundaries.gpkg. For the EOC's no-internet
+    case, pre-fetch the 1:24k quadrangle tiles that cover the eight counties while online
+    (The National Map Download Client, or QGIS > XYZ Tiles > this WMTS > "Export Tiles" /
+    Offline Editing geodatabase) and store them beside the project. Recommended coverage:
+    Adams, Cumberland, Dauphin, Franklin, Juniata, Lancaster, Perry, York.
+    Budget note: Web Mercator z=13 tiles over those 8 counties is roughly 1,400 tiles
+    (~35 MB as JPEG) - verify before the trip, this figure was NOT measured.
+  </offline_fallback>
+
+  <qgis>
+    Measured on THIS workstation (2026-11-25): `ls /usr/lib/qgis/plugins` contains only
+    libprovider_wms.so, libprovider_arcgismapserver.so, libprovider_wcs.so,
+    libprovider_arcgisfeatureserver.so - there is NO WMTS provider and no xyz provider, so
+    a WMTS layer of this service cannot be created here even though the endpoint itself is
+    healthy. On this box use the WMS endpoint (usgs-tnm-topo-wms.provider) or the ArcGIS tile
+    route, and keep this WMTS record for other software (MapProxy, Leaflet, ArcGIS Pro, and
+    for pre-downloading tiles):
+      https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}
+    (note {z}/{y}/{x}, row before column). Where a WMTS client is available:
+    Layer &gt; Add Layer &gt; Add WMTS Layer &gt; New with the capabilities URL above; project CRS
+    EPSG:4326 with on-the-fly reprojection, because the tile matrix set is Web Mercator.
+  </qgis>
+</provider>

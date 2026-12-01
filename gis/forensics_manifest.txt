@@ -1,0 +1,38 @@
+# forensics_manifest.txt - every historical container of data/boundaries.gpkg, and where its bytes went
+#
+# WHY THIS FILE EXISTS. On 2026-11-26 WP-9 proved that data/boundaries.gpkg changing shape was not
+# an edit: between the two file hashes that started the investigation the file differed in 2 bytes
+# out of 51,273,728, both of them SQLite's own transaction counters. The evidence for that verdict
+# was a set of extracted copies in /tmp/wp9. Those copies have now been DELETED, deliberately: a
+# copy in /tmp is not evidence, it is 410 MB of bytes that can be regenerated in one command, and
+# keeping it risks somebody mistaking a stale working copy for the source of truth.
+#
+# WHAT SURVIVES IS THE HASH. Each line below is re-derivable at any time from the git object store
+# with no network and no trust in this manifest:
+#
+#     git cat-file blob <commit>:data/boundaries.gpkg | sha256sum
+#
+# If that command ever prints a different sha256 for a commit listed here, the git history has been
+# rewritten - which is a separate and much larger problem than a boundary dispute.
+#
+# The per-layer CONTENT hashes of these containers (what actually decides whether a polygon moved,
+# as opposed to whether a byte did) are recorded verbatim in gis/PROVENANCE.md section 13.3, and the
+# live acceptance values live in tools/boundaries_checksum.py.
+#
+# format: one line per container, key=value, tab-free
+#   commit  = git commit that carries this container
+#   sha256  = sha256 of the container's bytes
+#   bytes   = container size
+#   when    = committer timestamp of that commit
+#   copy    = the deleted working copy that held this container (verified byte-identical before deletion)
+#   note    = short human note
+
+commit=06fa6a1 sha256=3780769ac467f5c8d4d819ac08fffb344357faee684bc48adbbc29224c02c713 bytes=3026944 when=2026-11-25T13:23:38-05:00 copy=/tmp/wp9/b_3780769a.gpkg status=DELETED local_copy_verified=yes note="worker checkpoints: WP-2/WP-3 progress artifacts"
+commit=983e078 sha256=d17440c80a5ca12538bac98ae1c4dd02538eff714cf5f2728613fdaad68c6357 bytes=51163136 when=2026-11-25T14:51:00-05:00 copy=/tmp/wp9/b_d17440c8.gpkg status=DELETED local_copy_verified=yes note="QRZ: credentials path convention + gitignore; WP-1B brief extended to full 280 re-lookup"
+commit=3108042 sha256=0da8b5788783042267e489b59d1dd27f4d0cdfab4b1cb6cf81915a3d15937741 bytes=51314688 when=2026-11-25T16:06:05-05:00 copy=/tmp/wp9/b_0da8b578.gpkg status=DELETED local_copy_verified=yes note="WP-2 verified complete; FIPS correction (Cumberland 42041, Dauphin 42043); QRZ-as-primar"
+commit=63a8b78 sha256=113cca32535e8c495db16636c785be2be1dc8e4fae093b341d585068192f264d bytes=51273728 when=2026-11-25T18:20:35-05:00 copy=/tmp/wp9/b_113cca32.gpkg status=DELETED local_copy_verified=yes note="QRZ becomes sole source of record; WP-3 verified (308 AOI municipalities); WP-4 brief re"
+commit=6a342f3 sha256=43bb3334ccc65ef715aed6271bdf8ba7df562a871785b20b2a87d618a6e387df bytes=51273728 when=2026-11-25T23:38:18-05:00 copy=/tmp/wp9/b_43bb3334.gpkg status=DELETED local_copy_verified=yes note="WP-3b accepted: PennDOT labels + TIGER polygons joined on GEOID; QA and roster-hygiene b"
+commit=d7e1691 sha256=078b29701558e43c9074f5126170578814ea1bff8e72b1a8b93cf6035f5bf312 bytes=51273728 when=2026-11-26T02:04:38-05:00 copy=/tmp/wp9/b_078b2970.gpkg status=DELETED local_copy_verified=yes note="WP-8 accepted: Hanover NH defect fixed, 12 stale-county members, 51 roster class upgrade"
+commit=794fc5a sha256=75d9c34b252b93203ee031cebd86dea3995c433798fc1e26f22411f2284ed7e7 bytes=51273728 when=2026-11-26T03:54:58-05:00 copy=/tmp/wp9/b_75d9c34b.gpkg status=DELETED local_copy_verified=yes note="WP-6: 11 PII hits across 6 files redacted; leak report itself had reprinted the address;"
+commit=f4da3c7 sha256=e261f25626381db90b2158d2a06ebefee30140661c152a5d117c3b3dd5edf09c bytes=51273728 when=2026-11-26T06:30:33-05:00 copy=/tmp/wp9/b_e261f256.gpkg status=DELETED note="Commit the privacy guard: a gate that is not tracked is not a gate"
+commit=WORKING-COPY(=f4da3c7) sha256=e261f25626381db90b2158d2a06ebefee30140661c152a5d117c3b3dd5edf09c bytes=51273728 when=2026-11-26T11:55:23-05:00 copy=data/boundaries.gpkg status=PRESENT mode=0444 note="the container the map is drawn from; content hashes recorded in tools/boundaries_checksum.py"

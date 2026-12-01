@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Project-local provider description for the SMRA coverage map (smraMap).
+  NOT a QGIS-native file format - QGIS 3.44 has no ".provider" registry file, so this XML is
+  the project's own machine-readable record of a verified online endpoint.
+  Every number in <verification> is the measured response of a request made from this machine
+  on 2026-11-25 (curl, no caching), see gis/PROVENANCE.md.
+-->
+<provider schema="smraMap/provider-1.0" id="usgs-tnm-topo-wms"
+          generated="2026-11-25T16:02:10-05:00">
+
+  <name>USGS The National Map - USGS Topo (WMS)</name>
+  <content>Same USGS Topo composite as the WMTS endpoint, served as a single rendered
+    image. Use this instead of the WMTS when the map frame is not Web Mercator - a WMS
+    reprojects server-side and stays crisp at any scale / rotation.</content>
+  <availability>ONLINE OVERLAY ONLY - NOT AVAILABLE OFFLINE</availability>
+  <authority>U.S. Geological Survey, The National Map</authority>
+  <attribution>Base map: U.S. Geological Survey, The National Map (basemap.nationalmap.gov)</attribution>
+  <attribution_note>
+    GetCapabilities advertises no Fees/AccessConstraints (measured). USGS products are
+    normally public domain with acknowledgment; the wording above is this project's own and
+    the USGS use-policy page was not re-read in this session.
+  </attribution_note>
+
+  <!-- NOTE the path: /arcgis/services/..., NOT /arcgis/rest/services/...
+       The /rest/ path answers HTTP 400 "Error: Invalid URL" for WMSServer requests. -->
+  <service role="primary" type="OGC WMS 1.3.0"
+           url="https://basemap.nationalmap.gov/arcgis/services/USGSTopo/MapServer/WMSServer"/>
+
+  <layer id="0" title="USGSTopo" formats="image/jpeg image/png"
+         crs_offered="CRS:84 EPSG:4326 EPSG:3857 EPSG:102100"/>
+
+  <verification date="2026-11-25" tool="curl + PIL, this machine">
+    <check what="GetCapabilities"
+           request="GET https://basemap.nationalmap.gov/arcgis/services/USGSTopo/MapServer/WMSServer?request=GetCapabilities&amp;service=WMS&amp;version=1.3.0"
+           http_status="200" bytes="6410"/>
+    <check what="GetMap over south-central PA, bbox -77.4,39.7,-76.5,40.4 (lon,lat), CRS:84, 800x600 JPEG"
+           request="GET .../WMSServer?service=WMS&amp;version=1.3.0&amp;request=GetMap&amp;layers=0&amp;bbox=-77.4,39.7,-76.5,40.4&amp;width=800&amp;height=600&amp;crs=CRS:84&amp;format=image/jpeg"
+           http_status="200" bytes="157829"
+           result="JPEG 800x600 with 69,385 distinct colours = genuine topographic map content"/>
+    <check what="same request against the /arcgis/rest/ path"
+           request="GET https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/WMSServer?request=GetCapabilities&amp;service=WMS"
+           http_status="400" result="ArcGIS 'Error: Invalid URL' - WMS is not published under /rest/"/>
+  </verification>
+
+  <see_also>gis/PROVIDERS.md (WP-2) records the exact layer source strings used inside the
+    QGIS project file; this file is the endpoint/provenance record. They describe the same two
+    USGS endpoints.</see_also>
+
+  <offline_fallback>
+    See usgs-tnm-topo-wmts.provider: pre-download quadrangle tiles before going offline.
+    Vector context that works with no internet at all is in data/boundaries.gpkg
+    (pa_counties, pa_mcd, pa_zcta).
+  </offline_fallback>
+
+  <qgis>
+    Layer &gt; Add Layer &gt; Add WMS Layer &gt; New: Name "USGS Topo WMS (online only)",
+    URL = the url above (no /rest/). Update lists layer "0 - USGSTopo".
+    Request images in image/jpeg for the basemap, image/png32 if you want transparency
+    for the hillshade-only companion service USGSShadedReliefOnly (same server, not verified).
+  </qgis>
+</provider>

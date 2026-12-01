@@ -1,0 +1,155 @@
+#!/bin/sh
+# PRIVACY GATE - pre-commit
+#
+# Why this file exists: this repository is derived from club membership records,
+# and a commit is the point where a value stops being local.  A rule that nothing
+# enforces is documentation, not a gate.
+#
+# What it does: runs tools/privacy_guard.py over the *staged blobs* (`git show :path`),
+# not the working copy, because a commit records the index.  Any member value - e-mail,
+# phone, street, six-char grid, or a member's full true lat/lon pair - blocks the
+# commit.  Credential-shaped strings block it too.
+#
+#   install (once per clone, and required before the map goes to print):
+#       git config core.hooksPath .githooks
+#
+#   the escape hatch, and what it costs:
+#       git commit --no-verify
+#   git will not warn you and nothing here can stop you.  It is not a debugging flag:
+#   once a member value is in a commit it is in the object database and in every clone
+#   made from it afterwards, and deleting the file later does not undo that.  If you
+#   genuinely must use it (a guard bug, an emergency), then in the same sitting:
+#     1. tell whoever maintains the roster, in the same message, naming the commit;
+#     2. run `python3 tools/privacy_guard.py` and file what it reports;
+#     3. do not publish or print anything until that report is clean.
+#
+# To skip the check without committing (rare, for a broken guard):
+#       PRIVACY_GUARD_SKIP=1 git commit ...
+# prints the same warning below and is a policy violation on its own.
+
+ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$ROOT" || exit 0
+
+if [ -n "$PRIVACY_GUARD_SKIP" ]; then
+    printf '\n'
+    printf '!! ================================================================\n'
+    printf '!!  PRIVACY GUARD SKIPPED by PRIVACY_GUARD_SKIP=%s\n' "$PRIVACY_GUARD_SKIP"
+    printf '!!  No member-value check was performed on this commit.\n'
+    printf '!!  Tell the lead, then run: python3 tools/privacy_guard.py\n'
+    printf '!! ================================================================\n\n'
+    exit 0
+fi
+
+PY=python3
+command -v "$PY" >/dev/null 2>&1 || PY=python
+if ! command -v "$PY" >/dev/null 2>&1; then
+    echo "privacy guard: no python interpreter found - refusing to commit unscanned" >&2
+    exit 1
+fi
+if [ ! -f tools/privacy_guard.py ]; then
+    echo "privacy guard: tools/privacy_guard.py missing - refusing to commit unscanned" >&2
+    exit 1
+fi
+
+STAGED=$(git diff --cached --name-only --diff-filter=ACMR)
+if [ -z "$STAGED" ]; then
+    exit 0                    # nothing added: a pure commit, nothing to scan
+fi
+
+N=$(printf '%s\n' "$STAGED" | grep -c .)
+
+# ---- what is actually in this commit? ------------------------------------------
+# `git commit` with no pathspec commits the whole index, so the index can hold files
+# this commit's author never touched. It has happened here, and the result is a commit
+# whose message describes one change and whose diff contains another - worse than no
+# commit, because the next person to bisect trusts the message.
+#
+# The hook cannot tell which thread wrote what, and does not pretend to. It lists every
+# staged path and how recently that working copy changed, and leaves the comparison to
+# the human who is about to write a message over all of it.
+# POSIX only, and that is not a style preference: git honours the shebang above, and
+# /bin/sh on this machine is dash, which rejects a bash herestring at parse time - the
+# listing printed, then the hook died before the sweep, and no one could commit.  A here
+# document expands the same variable and runs the loop in this shell, so the counters
+# below survive.  No <<<, no [[, no arrays, no process substitution in this file.
+NOW=$(date +%s)
+FRESH=0
+SHOWN=0
+echo "privacy guard: $N staged path(s) - do they match the message you are about to write?"
+while IFS= read -r f; do
+    [ -z "$f" ] && continue
+    MT=$(stat -c %Y "$f" 2>/dev/null)
+    if [ -n "$MT" ]; then
+        AGE=$(( NOW - MT ))
+        if [ "$AGE" -lt 120 ]; then
+            printf '   %-56s changed %ss ago   <== did you edit this?\n' "$f" "$AGE"
+            FRESH=$(( FRESH + 1 ))
+        else
+            printf '   %-56s changed %sm ago\n' "$f" $(( AGE / 60 ))
+        fi
+    elif [ -e "$f" ]; then
+        printf '   %-56s (no timestamp available)\n' "$f"
+    else
+        printf '   %-56s staged content only, not in the working tree\n' "$f"
+    fi
+    SHOWN=$(( SHOWN + 1 ))
+    if [ "$SHOWN" -ge 25 ] && [ "$N" -gt 25 ]; then
+        echo "   ... and $(( N - 25 )) more:  git diff --cached --name-only"
+        break
+    fi
+done <<STAGED_LIST
+$STAGED
+STAGED_LIST
+if [ "$FRESH" -gt 0 ]; then
+    echo "privacy guard: $FRESH of them changed within the last two minutes. If a path above is"
+    echo "             not yours, take it out of this commit:  git restore --staged <path>"
+fi
+
+if printf '%s\n' "$STAGED" | grep -qiE '\.(gpkg|sqlite|sqlite3|qgz|zip)$'; then
+    echo "privacy guard: scanning them for member values, including a container - this takes a while"
+else
+    echo "privacy guard: scanning them for member values"
+fi
+
+OUT=$("$PY" tools/privacy_guard.py --staged --quiet 2>&1)
+RC=$?
+
+if [ $RC -eq 2 ]; then
+    printf '\n'
+    printf '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n'
+    printf '!!  COMMIT BLOCKED - the privacy guard could not run, so nothing here is\n'
+    printf '!!  certified clean.  A guard that cannot read its value sources reports\n'
+    printf '!!  nothing, which is worse than reporting a leak.\n'
+    printf '!!  Usual causes: Membership*.csv or qrz_cache.json is not next to the\n'
+    printf '!!  repository; tools/privacy_guard.py is out of date in this checkout;\n'
+    printf '!!  or a file named above could not be read - a teammate deleted it from\n'
+    printf '!!  the worktree.  Fix the reading, then commit; do not skip the gate.\n'
+    printf '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n'
+    printf '%s\n' "$OUT"
+    printf '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n'
+    exit 1
+fi
+if [ $RC -ne 0 ]; then
+    printf '\n'
+    printf 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\n'
+    printf 'XX  COMMIT BLOCKED - the privacy guard found member data in what you\n'
+    printf 'XX  staged.  This is the guard working, not a spurious failure.\n'
+    printf 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\n'
+    printf '%s\n' "$OUT"
+    printf '\n'
+    printf 'XX  Fix it: replace the value with a description of the field, restage,\n'
+    printf 'XX  and commit again.  Never quote the found value into a commit message,\n'
+    printf 'XX  a status file, or a chat window - that is how last round re-published\n'
+    printf 'XX  the address it was reporting.\n'
+    printf 'XX\n'
+    printf 'XX  Escape hatch:  git commit --no-verify\n'
+    printf 'XX    That puts a member value in the object database, in every clone and\n'
+    printf 'XX    every backup, where the only way out is to rewrite history.\n'
+    printf 'XX    Read the top of this file first.\n'
+    printf 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\n'
+    exit 1
+fi
+
+printf '%s\n' "$OUT" | grep -v '^CLEAN:' | grep . && true
+echo "privacy guard: clean ($N staged path(s))"
+exit 0

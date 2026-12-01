@@ -1,0 +1,114 @@
+diff --git a/gis/wp5_build.py b/gis/wp5_build.py
+index 9a67f98..1d8ef77 100644
+--- a/gis/wp5_build.py
++++ b/gis/wp5_build.py
+@@ -4,15 +4,24 @@
+ Reads data/basemap_smra_6co.qgz (never modified), writes data/smra_coverage.qgz:
+ 
+     60 - Townships                      legend group
+-        60 - Townships | base           outlines + always-on labels (drawn above fills)
++        62 - Townships | names          township names only, paints nothing but text (top)
++        60 - Townships | base           outlines only, no labels (drawn above fills)
+         60 - Townships | cuts (tick one)  mutually exclusive sub-group, plain names
+             All Eight                   0 / 1 / 2 / 3-5 / 6-10 / 11-20 / 21+, AOI-wide
+             Adams .. York               the same bands filtered to one county
++        65 - Township counts | labels   member counts only, paints nothing but text
+     Operators                         data/operators_public.csv, On_Map=yes only, top
+     70 - County Lines                 AOI counties, transparent fill, always-on labels
+     98 - Open Street Map              basemap: ticked on open, Global opacity 40 %
+     99 - USGS Topo                    basemap: in the project, unticked on open
+ 
++The township borders and the township names are SEPARATE legend layers since
++briefs/LAYER_SPLIT_8.md (Rick, 2026-11-30: "see the segmentation without the noise of
++the names"): base draws outlines, 62 draws names, each with its own checkbox. Both are
++the same source with the same joins; 62 carries the exact label settings base used to
++carry. gis/STATUS_LAYER_SPLIT.md records the measured before/after and the merge manifest
++is gis/LAYER_SPLIT_MERGE.md.
++
+ Cuts A/C/D were retired 2026-11-26 (one scheme, nine views); the cut layers were renamed
+ from "60 - Townships | cut B  <x>" to the plain <x> on 2026-11-27 so the legend reads
+ (STRUCT-FIXES). Proof PNG names are unchanged - gis/wp5_render.py maps the plain names
+@@ -854,12 +863,30 @@ def main() -> int:
+         "outline_width": "0.4",
+         "outline_width_unit": "MM",
+         "outline_style": "solid"})))
+-    # 9 -> 12 pt per Rick 2026-11-28. always_show STAYS True: at 12 pt the 308 names
+-    # overlap each other more; whether that is too much clutter is Rick's ruling, not a
+-    # thing to 'fix' by dropping always_show or culling small polygons (briefs/LABELS_PLUS3.md).
+-    apply_labels(base, TOWNSHIP_LABEL_EXPR, 12.0, False, 1.3,
++    # NO LABELS on base since LAYER_SPLIT_8 (Rick 2026-11-30, briefs/LAYER_SPLIT_8.md:
++    # "see the segmentation without the noise of the names"). Borders and names became two
++    # legend layers with their own checkboxes; the names live on
++    # "62 - Townships | names" at the top of the group (labels won line crossings before
++    # the split, and they still must). wp5_verify/qa_map/wp5_print/wp5_render
++    # update list: gis/LAYER_SPLIT_MERGE.md.
++
++    # --- township names (LAYER_SPLIT_8) --------------------------------------
++    # A second instance of the same 308 polygons carrying ONLY the names, so the outlines
++    # can be shown without them. "Carry across everything the current layer does" is the
++    # brief, and it is carried literally: the apply_labels call below is the call base
++    # carried until tonight - 12 pt, 1.3 mm buffer, AREA_PRIORITY_EXPR, always_show True,
++    # z_index 10 - inherited from the shipped code, NOT from the brief's prose, which got
++    # three of those details wrong (0.14 mm stroke, minimumScale 550000, point_on_surface;
++    # the file won, see gis/STATUS_LAYER_SPLIT.md). No scale gate was added: names stay
++    # visible at the eight-county overview exactly as today, and Rick's answer to the
++    # clutter is the checkbox (lead ruling 2026-11-30). No fill, no stroke: this layer
++    # paints nothing but text, measured in STATUS_LAYER_SPLIT.md.
++    names = township_layer("62 - Townships | names")
++    names.setRenderer(QgsSingleSymbolRenderer(QgsFillSymbol.createSimple({
++        "style": "no", "outline_style": "no"})))
++    apply_labels(names, TOWNSHIP_LABEL_EXPR, 12.0, False, 1.3,
+                  priority_expr=AREA_PRIORITY_EXPR, always_show=True, z_index=10)
+-    base.setLabelsEnabled(True)
++    names.setLabelsEnabled(True)
+ 
+     # --- per-township member counts -----------------------------------------------
+     # A second instance of the same 308 polygons carrying ONLY the number, because the number
+@@ -951,6 +978,12 @@ def main() -> int:
+         for row in csv.DictReader(l for l in fh if not l.startswith("#")):
+             expected_ops[row["MCDGEOID"]] = int(row["OpCount"])
+ 
++    # LAYER_SPLIT_8: base and names are now separate legend layers, and both must carry the
++    # join VALUES, not just the fields - names is labeled from pd_LABEL and both are checked
++    # here against the CSV (brief: "the join-value assertion must still pass for both").
++    check_opcount_values(base, expected_ops, base.name())
++    check_opcount_values(names, expected_ops, names.name())
++
+     cuts = []
+     # Renamed 2026-11-27 (STRUCT-FIXES 4): the legend shows the plain view name. Proof
+     # PNG names stay cut_b_* - gis/wp5_render.py maps these names back (CHANGE_REQUEST).
+@@ -1013,13 +1046,21 @@ def main() -> int:
+ 
+     # --- layer tree ---------------------------------------------------------
+     root = project.layerTreeRoot()
+-    project.addMapLayer(base, False)
+     grp = root.insertGroup(0, "60 - Townships")
+-    grp.insertChildNode(0, QgsLayerTreeLayer(base))
+-    # directly under the names it must not outrank, above the shading it describes
++    # LAYER_SPLIT_8: NAMES take the top slot of the group, borders the second. Top of the
++    # legend is drawn LAST, i.e. on top; inside the old single layer the labels were painted
++    # after the outlines, so text won every line crossing. Borders above names would put a
++    # 0.4 mm grey line THROUGH glyph ink - the reverse of every sheet shipped so far. The
++    # split keeps the old paint order exactly: everything under names, borders just below it.
++    project.addMapLayer(names, False)
++    grp.insertChildNode(0, QgsLayerTreeLayer(names))
++    project.addMapLayer(base, False)
++    grp.insertChildNode(1, QgsLayerTreeLayer(base))
++    cutgrp = grp.insertGroup(2, "60 - Townships | cuts (tick one)")
++    # counts stays at the BOTTOM of the group, its shipped position: directly under the
++    # names it must not outrank, and (unchanged since 2026-11-29) under the cut fills.
+     project.addMapLayer(counts, False)
+-    grp.insertChildNode(1, QgsLayerTreeLayer(counts))
+-    cutgrp = grp.insertGroup(1, "60 - Townships | cuts (tick one)")
++    grp.insertChildNode(3, QgsLayerTreeLayer(counts))
+     for i, layer in enumerate(cuts):
+         project.addMapLayer(layer, False)
+         node = QgsLayerTreeLayer(layer)
+@@ -1036,6 +1077,7 @@ def main() -> int:
+     node_ops.setItemVisibilityChecked(ops_qa["ok"])
+     print("operators layer enabled in legend: %s" % ops_qa["ok"])
+     root.findLayer(base.id()).setItemVisibilityChecked(True)
++    root.findLayer(names.id()).setItemVisibilityChecked(True)
+ 
+     # Ruling 6, 2026-11-26: the two join-source tables are plumbing. They stay registered in
+     # the project (the joins resolve through them) and out of the legend, where an empty-looking

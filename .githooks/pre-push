@@ -1,0 +1,113 @@
+#!/usr/bin/env bash
+# Refuse to push this repository anywhere that has not been named out loud.
+#
+# WHY.  This repository is derived from club membership records.  The dataset it
+# publishes is fuzzed and first-names-only, and the build reads private inputs - the
+# roster and a callbook cache - that are deliberately not in this repository.  What
+# this hook protects is the aggregate: a published clone should stay the reviewed
+# artifact and not become a working copy by accident.
+#
+# The realistic failure is a `git push` by someone who forgot which repository they
+# were standing in, or who pointed a working clone at a public host.  So the safe
+# default is: nothing pushes, until someone configures a target.
+#
+#   git config --add smra.pushAllow 'https://github.com/<owner>/<repo>.git'
+#
+# Patterns are git wildcard patterns matched against the push URL.  Set nothing
+# and nothing pushes.  `git push --no-verify` skips this hook exactly the way it
+# skips the pre-commit gate, and the consequence is the same: a push publishes the
+# whole history, and deleting a file afterwards does not retract an earlier revision.
+
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+remote="$1"; url="$2"
+
+ALLOW=$(git config --get-all smra.pushAllow 2>/dev/null)
+
+if [ -z "$ALLOW" ]; then
+    echo "################################################################"
+    echo "#  PUSH REFUSED - this repository has no named push target"
+    echo "################################################################"
+    echo
+    echo "  remote: $remote    url: ${url:-<none>}"
+    echo
+    echo "  This repository is derived from club membership records, and a push"
+    echo "  publishes the whole history rather than only the files you changed."
+    echo "  Deleting a file afterwards does not retract an earlier revision."
+    echo
+    echo "  If you really mean to push here, name it first:"
+    echo "      git config --add smra.pushAllow '<url-pattern>'"
+    echo
+    echo "  Before ANY public push, run:"
+    echo "      python3 tools/privacy_guard.py --history"
+    echo "  and treat a non-zero result as 'this history must not be published'."
+    echo
+    exit 1
+fi
+
+matched=0
+# Read one pattern per line rather than splitting $ALLOW in a for-list: an unquoted
+# expansion in a for-list also undergoes PATHNAME expansion, which turned the pattern
+# '/tmp/*' into a list of files in /tmp and matched nothing.  `read` does not glob.  A
+# here-document (not a pipe, not a herestring) keeps the loop in this shell so `matched`
+# survives it.  $pat stays unquoted inside case, where it is a pattern, not a file glob.
+while IFS= read -r pat; do
+    [ -z "$pat" ] && continue
+    case "$url" in
+        $pat) matched=1 ;;
+    esac
+done <<ALLOW_LIST
+$ALLOW
+ALLOW_LIST
+
+if [ "$matched" -ne 1 ]; then
+    echo "################################################################"
+    echo "#  PUSH REFUSED - url not in smra.pushAllow"
+    echo "################################################################"
+    echo "  url:    $url"
+    echo "  allowed:"
+    while IFS= read -r pat; do [ -n "$pat" ] && echo "    $pat"; done <<PRINT_LIST
+$ALLOW
+PRINT_LIST
+    echo
+    echo "  Add it deliberately: git config --add smra.pushAllow '<pattern>'"
+    exit 1
+fi
+
+# Named target.  If it is a public-looking host, insist that the history itself
+# has been checked; a private LAN target only needs the pre-commit gate.
+# GATE is reported at the end, so say what actually happened rather than implying a
+# history scan that never ran - the reader decides to push on the strength of that line.
+GATE="no history scan (target does not look public; the pre-commit gate still applies)"
+case "$url" in
+    *github.com*|*gitlab.com*|*bitbucket.org*|*git.sr.ht*|http*://*|https://*)
+        if [ -x tools/privacy_guard.py ] || [ -f tools/privacy_guard.py ]; then
+            if ! command -v python3 >/dev/null 2>&1; then
+                echo "pre-push: no python3, cannot check the history before a public push" >&2
+                exit 1
+            fi
+            GATE="history scanned"
+            echo "pre-push: scanning every reachable commit before a network push ..."
+            if ! python3 tools/privacy_guard.py --history >/tmp/smra-push-history.txt 2>&1; then
+                sed -n '1,40p' /tmp/smra-push-history.txt
+                echo
+                echo "################################################################"
+                echo "#  PUSH REFUSED - the history is publishable-unsafe"
+                echo "################################################################"
+                echo "  Do not publish history that has not been reviewed.  Rebuild the"
+                echo "  published snapshot from a clean tree instead (see README.md)."
+                exit 1
+            fi
+        fi
+        ;;
+esac
+
+if [ -f tools/privacy_guard.py ]; then :; else
+    GATE="NO SCAN AT ALL - tools/privacy_guard.py is missing from this checkout"
+fi
+echo "pre-push: $remote ($url) is a named target."
+echo "pre-push: $GATE."
+echo "pre-push: naming a target is the only human check between this history and that"
+echo "          server. --no-verify skips even this."
+exit 0

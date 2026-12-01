@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Project-local provider description for the SMRA coverage map (smraMap).
+  NOT a QGIS-native file format: QGIS 3.44 has no ".provider" registry file, so this
+  XML is the project's own machine-readable record of a verified online endpoint.
+  Everything inside <verification> was measured on 2026-11-25 with curl on this machine;
+  the measured byte counts are the real response sizes, nothing is assumed.
+-->
+<provider schema="smraMap/provider-1.0" id="pasda-pendot-pa-municipalities"
+          generated="2026-11-25T15:48:53-05:00">
+
+  <name>Pennsylvania municipality boundaries (PennDOT via PASDA map services)</name>
+  <content>PA municipal boundaries - townships, boroughs, cities and the town</content>
+  <availability>ONLINE OVERLAY ONLY - NOT AVAILABLE OFFLINE</availability>
+  <authority>Pennsylvania Department of Transportation, distributed by PASDA (Penn State)</authority>
+  <attribution>Pennsylvania Department of Transportation</attribution>
+  <attribution_note>
+    The attribution string is the copyrightText the service itself returns
+    (GET .../MapServer/10?f=json). PASDA's own redistribution terms were not verified
+    in this session - check the dataset page
+    https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=41 before publishing a printed map.
+  </attribution_note>
+
+  <service role="primary" type="OGC WMS" version="1.3.0"
+           url="https://mapservices.pasda.psu.edu/server/services/pasda/PennDOT/MapServer/WMSServer"/>
+  <service role="alternate" type="ArcGIS REST MapServer (query / GeoJSON export)"
+           url="https://mapservices.pasda.psu.edu/server/rest/services/pasda/PennDOT/MapServer/10"/>
+  <service role="alternate" type="ArcGIS REST MapServer (PennDOT host, same layer)"
+           url="https://gis.penndot.pa.gov/arcgis/rest/services/opendata/municipalboundaries/MapServer/0"/>
+  <service role="not-available" type="OGC WFS"
+           url="https://mapservices.pasda.psu.edu/server/wfs?service=WFS&amp;version=2.0.0&amp;request=GetCapabilities"/>
+
+  <layer id="10" title="Pa Municipalities 2026_07" geometry="polygon" crs="EPSG:4269"
+         maxRecordCount="1000">
+    <fields usefor="name">MUNICIPAL1</fields>
+    <fields usefor="type">CLASS_OF_M</fields>
+    <fields usefor="county">COUNTY_NAM</fields>
+    <fields usefor="county fips">FIPS_COUNT</fields>
+    <fields usefor="join key to data/boundaries.gpkg pa_mcd.GEOID">GEOID</fields>
+    <note>Field names are abbreviated by the ArcGIS 64-character limit; the same content
+      appears as MUNICIPAL_NAME / CLASS_OF_MUNIC / COUNTY_NAME on the PennDOT host.</note>
+  </layer>
+
+  <verification date="2026-11-25" tool="curl 8.x, this machine">
+    <check what="service capability document"
+           request="GET https://mapservices.pasda.psu.edu/server/rest/services/pasda/PennDOT/MapServer?f=json"
+           http_status="200" bytes="10705"/>
+    <check what="WMS GetCapabilities"
+           request="GET https://mapservices.pasda.psu.edu/server/services/pasda/PennDOT/MapServer/WMSServer?request=GetCapabilities&amp;service=WMS"
+           http_status="200" bytes="54335"/>
+    <check what="WMS GetMap, layer 10, bbox -77.30,39.75,-76.90,40.05, CRS:84, 600x600"
+           request="GET .../WMSServer?service=WMS&amp;version=1.3.0&amp;request=GetMap&amp;layers=10&amp;bbox=-77.30,39.75,-76.90,40.05&amp;width=600&amp;height=600&amp;crs=CRS:84&amp;format=image/png"
+           http_status="200" bytes="3080" result="PNG 600x600; 890 non-white pixels = boundary lines drawn, i.e. a real, non-blank response"/>
+    <check what="first GetMap attempt with latitude-first bbox"
+           http_status="200" bytes="2370" result="PNG, all white - CRS:84 needs lon,lat first; do not copy that parameter order"/>
+    <check what="layer definition" request="GET .../MapServer/10?f=json" http_status="200" bytes="6952"/>
+    <check what="statewide municipality count"
+           request="GET .../MapServer/10/query?where=1=1&amp;returnCountOnly=true&amp;f=json"
+           http_status="200" result="2567"/>
+    <check what="municipality count, the 8 SMRA counties"
+           request="GET .../MapServer/10/query?where=FIPS_COUNT IN ('001','041','043','055','067','071','099','133')&amp;returnCountOnly=true&amp;f=json"
+           http_status="200" result="308 - identical to pa_mcd in data/boundaries.gpkg"/>
+    <check what="WFS on the same server" http_status="404"
+           result="no WFS offered here; use the ArcGIS REST query endpoint for geometry download"/>
+  </verification>
+
+  <offline_fallback>
+    Use the pa_mcd layer of data/boundaries.gpkg (TIGER/Line 2024). It holds 2,573 PA county
+    subdivisions and matches this service 308/308 for the eight SMRA counties, so the online
+    overlay is a convenience, not a dependency. Refresh this service only if you need the
+    Commonwealth's official municipal codes (PSD_CODE, DCED_ID, ANSI_CODE).
+  </offline_fallback>
+
+  <qgis>
+    Layer &gt; Add Layer &gt; Add WMS Layer &gt; New:
+    Name "PASDA PennDOT (online only)", URL = the WMS url above; then tick
+    "Pa Municipalities 2026_07" (id 10). Project CRS EPSG:4269/4326 both work (CRS:84 offered).
+  </qgis>
+</provider>

@@ -1,0 +1,25 @@
+<?xml version="1.0" ?>
+<QRZDatabase version="1.34">
+ <Callsign>
+  <call>W3HIDE</call>
+  <dxcc>291</dxcc>
+  <fname>SECRET</fname>
+  <name>NOQTH</name>
+  <addr1></addr1>
+  <addr2></addr2>
+  <state></state>
+  <zip></zip>
+  <country>United States</country>
+  <class>A</class>
+  <qslmgr>NONE</qslmgr>
+  <bio>0/</bio>
+  <moddate>2022-05-05 12:00:00</moddate>
+  <geoloc>none</geoloc>
+ </Callsign>
+ <Session>
+  <Key>deadbeefdeadbeefdeadbeefdeadbeef</Key>
+  <Count>125</Count>
+  <SubExp>Wed Jan 1 12:34:03 2031</SubExp>
+  <GMTime>Wed Nov 25 20:04:26 2026</GMTime>
+ </Session>
+</QRZDatabase>

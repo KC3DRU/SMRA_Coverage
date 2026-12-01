@@ -1,0 +1,309 @@
+MCDGEOID,MCD,CountyGEOID,County,OpCount,SharePct
+4200100116,Abbottstown,42001,Adams,0,0.00
+4200102928,Arendtsville,42001,Adams,0,0.00
+4200105536,Bendersville,42001,Adams,0,0.00
+4200105880,Berwick,42001,Adams,0,0.00
+4200106296,Biglerville,42001,Adams,0,0.00
+4200107560,Bonneauville,42001,Adams,0,0.00
+4200110456,Butler,42001,Adams,0,0.00
+4200111472,Carroll Valley,42001,Adams,0,0.00
+4200115632,Conewago,42001,Adams,0,0.00
+4200117640,Cumberland,42001,Adams,3,1.20
+4200120792,East Berlin,42001,Adams,0,0.00
+4200124560,Fairfield,42001,Adams,0,0.00
+4200127320,Franklin,42001,Adams,0,0.00
+4200127704,Freedom,42001,Adams,0,0.00
+4200128936,Germany,42001,Adams,0,0.00
+4200128960,Gettysburg,42001,Adams,0,0.00
+4200132144,Hamilton,42001,Adams,1,0.40
+4200132200,Hamiltonban,42001,Adams,0,0.00
+4200134424,Highland,42001,Adams,0,0.00
+4200136424,Huntington,42001,Adams,0,0.00
+4200141672,Latimore,42001,Adams,3,1.20
+4200143056,Liberty,42001,Adams,1,0.40
+4200143944,Littlestown,42001,Adams,0,0.00
+4200146376,McSherrystown,42001,Adams,0,0.00
+4200148608,Menallen,42001,Adams,2,0.80
+4200151640,Mount Joy,42001,Adams,0,0.00
+4200151776,Mount Pleasant,42001,Adams,0,0.00
+4200153920,New Oxford,42001,Adams,0,0.00
+4200157472,Oxford,42001,Adams,0,0.00
+4200163616,Reading,42001,Adams,3,1.20
+4200174680,Straban,42001,Adams,0,0.00
+4200178160,Tyrone,42001,Adams,2,0.80
+4200178264,Union,42001,Adams,1,0.40
+4200187136,York Springs,42001,Adams,0,0.00
+4204111000,Camp Hill,42041,Cumberland,3,1.20
+4204111272,Carlisle,42041,Cumberland,10,4.00
+4204115920,Cooke,42041,Cumberland,0,0.00
+4204119144,Dickinson,42041,Cumberland,9,3.60
+4204121680,East Pennsboro,42041,Cumberland,5,2.00
+4204132296,Hampden,42041,Cumberland,17,6.80
+4204135672,Hopewell,42041,Cumberland,0,0.00
+4204142648,Lemoyne,42041,Cumberland,2,0.80
+4204144832,Lower Allen,42041,Cumberland,4,1.60
+4204144904,Lower Frankford,42041,Cumberland,3,1.20
+4204144984,Lower Mifflin,42041,Cumberland,0,0.00
+4204148376,Mechanicsburg,42041,Cumberland,9,3.60
+4204149072,Middlesex,42041,Cumberland,7,2.80
+4204150472,Monroe,42041,Cumberland,10,4.00
+4204151592,Mount Holly Springs,42041,Cumberland,2,0.80
+4204153464,New Cumberland,42041,Cumberland,1,0.40
+4204153344,Newburg,42041,Cumberland,0,0.00
+4204154320,Newville,42041,Cumberland,0,0.00
+4204155216,North Middleton,42041,Cumberland,4,1.60
+4204155248,North Newton,42041,Cumberland,0,0.00
+4204158824,Penn,42041,Cumberland,4,1.60
+4204170352,Shippensburg,42041,Cumberland,1,0.40
+4204170360,Shippensburg,42041,Cumberland,0,0.00
+4204170384,Shiremanstown,42041,Cumberland,4,1.60
+4204170792,Silver Spring,42041,Cumberland,9,3.60
+4204172336,South Middleton,42041,Cumberland,19,7.60
+4204172384,South Newton,42041,Cumberland,0,0.00
+4204171904,Southampton,42041,Cumberland,2,0.80
+4204178736,Upper Allen,42041,Cumberland,9,3.60
+4204179032,Upper Frankford,42041,Cumberland,2,0.80
+4204179152,Upper Mifflin,42041,Cumberland,1,0.40
+4204183800,West Pennsboro,42041,Cumberland,8,3.20
+4204186528,Wormleysburg,42041,Cumberland,1,0.40
+4204305856,Berrysburg,42043,Dauphin,0,0.00
+4204315640,Conewago,42043,Dauphin,1,0.40
+4204318272,Dauphin,42043,Dauphin,0,0.00
+4204318936,Derry,42043,Dauphin,0,0.00
+4204321208,East Hanover,42043,Dauphin,0,0.00
+4204323024,Elizabethville,42043,Dauphin,0,0.00
+4204330600,Gratz,42043,Dauphin,0,0.00
+4204332032,Halifax,42043,Dauphin,0,0.00
+4204332040,Halifax,42043,Dauphin,0,0.00
+4204332800,Harrisburg,42043,Dauphin,1,0.40
+4204334664,Highspire,42043,Dauphin,0,0.00
+4204336232,Hummelstown,42043,Dauphin,1,0.40
+4204337368,Jackson,42043,Dauphin,0,0.00
+4204337864,Jefferson,42043,Dauphin,0,0.00
+4204344464,Londonderry,42043,Dauphin,0,0.00
+4204345056,Lower Paxton,42043,Dauphin,5,2.00
+4204345120,Lower Swatara,42043,Dauphin,1,0.40
+4204345592,Lykens,42043,Dauphin,0,0.00
+4204345600,Lykens,42043,Dauphin,0,0.00
+4204349040,Middle Paxton,42043,Dauphin,0,0.00
+4204349128,Middletown,42043,Dauphin,0,0.00
+4204349264,Mifflin,42043,Dauphin,0,0.00
+4204349680,Millersburg,42043,Dauphin,0,0.00
+4204358504,Paxtang,42043,Dauphin,0,0.00
+4204358712,Penbrook,42043,Dauphin,0,0.00
+4204360264,Pillow,42043,Dauphin,0,0.00
+4204363928,Reed,42043,Dauphin,0,0.00
+4204366560,Royalton,42043,Dauphin,0,0.00
+4204366744,Rush,42043,Dauphin,0,0.00
+4204372200,South Hanover,42043,Dauphin,2,0.80
+4204373888,Steelton,42043,Dauphin,0,0.00
+4204375528,Susquehanna,42043,Dauphin,1,0.40
+4204375672,Swatara,42043,Dauphin,1,0.40
+4204379216,Upper Paxton,42043,Dauphin,2,0.80
+4204381216,Washington,42043,Dauphin,0,0.00
+4204381744,Wayne,42043,Dauphin,0,0.00
+4204383128,West Hanover,42043,Dauphin,0,0.00
+4204384976,Wiconisco,42043,Dauphin,0,0.00
+4204385232,Williams,42043,Dauphin,0,0.00
+4204385320,Williamstown,42043,Dauphin,0,0.00
+4205502696,Antrim,42055,Franklin,0,0.00
+4205512536,Chambersburg,42055,Franklin,1,0.40
+4205525176,Fannett,42055,Franklin,1,0.40
+4205530896,Greencastle,42055,Franklin,0,0.00
+4205530944,Greene,42055,Franklin,3,1.20
+4205531720,Guilford,42055,Franklin,3,1.20
+4205532152,Hamilton,42055,Franklin,1,0.40
+4205542888,Letterkenny,42055,Franklin,0,0.00
+4205545496,Lurgan,42055,Franklin,0,0.00
+4205548704,Mercersburg,42055,Franklin,0,0.00
+4205548888,Metal,42055,Franklin,1,0.40
+4205550544,Mont Alto,42055,Franklin,0,0.00
+4205550616,Montgomery,42055,Franklin,0,0.00
+4205557112,Orrstown,42055,Franklin,0,0.00
+4205559600,Peters,42055,Franklin,1,0.40
+4205563200,Quincy,42055,Franklin,0,0.00
+4205570352,Shippensburg,42055,Franklin,0,0.00
+4205571912,Southampton,42055,Franklin,4,1.60
+4205567400,St. Thomas,42055,Franklin,1,0.40
+4205580992,Warren,42055,Franklin,0,0.00
+4205581240,Washington,42055,Franklin,1,0.40
+4205581824,Waynesboro,42055,Franklin,1,0.40
+4206704560,Beale,42067,Juniata,0,0.00
+4206718680,Delaware,42067,Juniata,2,0.80
+4206725440,Fayette,42067,Juniata,0,0.00
+4206725648,Fermanagh,42067,Juniata,0,0.00
+4206731424,Greenwood,42067,Juniata,0,0.00
+4206740752,Lack,42067,Juniata,0,0.00
+4206749272,Mifflin,42067,Juniata,0,0.00
+4206749304,Mifflintown,42067,Juniata,0,0.00
+4206749392,Milford,42067,Juniata,0,0.00
+4206750480,Monroe,42067,Juniata,0,0.00
+4206762304,Port Royal,42067,Juniata,0,0.00
+4206773504,Spruce Hill,42067,Juniata,0,0.00
+4206775536,Susquehanna,42067,Juniata,0,0.00
+4206776536,Thompsontown,42067,Juniata,0,0.00
+4206777824,Turbett,42067,Juniata,0,0.00
+4206777952,Tuscarora,42067,Juniata,0,0.00
+4206780568,Walker,42067,Juniata,0,0.00
+4207100364,Adamstown,42071,Lancaster,0,0.00
+4207100540,Akron,42071,Lancaster,0,0.00
+4207104376,Bart,42071,Lancaster,0,0.00
+4207108352,Brecknock,42071,Lancaster,0,0.00
+4207110704,Caernarvon,42071,Lancaster,0,0.00
+4207113512,Christiana,42071,Lancaster,0,0.00
+4207113960,Clay,42071,Lancaster,0,0.00
+4207115056,Colerain,42071,Lancaster,0,0.00
+4207115384,Columbia,42071,Lancaster,0,0.00
+4207115592,Conestoga,42071,Lancaster,0,0.00
+4207115824,Conoy,42071,Lancaster,0,0.00
+4207118888,Denver,42071,Lancaster,0,0.00
+4207120032,Drumore,42071,Lancaster,0,0.00
+4207120688,Earl,42071,Lancaster,0,0.00
+4207120984,East Cocalico,42071,Lancaster,0,0.00
+4207121032,East Donegal,42071,Lancaster,0,0.00
+4207121040,East Drumore,42071,Lancaster,0,0.00
+4207121072,East Earl,42071,Lancaster,0,0.00
+4207121232,East Hempfield,42071,Lancaster,0,0.00
+4207121344,East Lampeter,42071,Lancaster,0,0.00
+4207121688,East Petersburg,42071,Lancaster,0,0.00
+4207122336,Eden,42071,Lancaster,0,0.00
+4207123008,Elizabeth,42071,Lancaster,0,0.00
+4207123016,Elizabethtown,42071,Lancaster,0,0.00
+4207123832,Ephrata,42071,Lancaster,0,0.00
+4207123840,Ephrata,42071,Lancaster,0,0.00
+4207128168,Fulton,42071,Lancaster,0,0.00
+4207141216,Lancaster,42071,Lancaster,0,0.00
+4207141224,Lancaster,42071,Lancaster,0,0.00
+4207142080,Leacock,42071,Lancaster,0,0.00
+4207143816,Lititz,42071,Lancaster,0,0.00
+4207143832,Little Britain,42071,Lancaster,0,0.00
+4207146888,Manheim,42071,Lancaster,0,0.00
+4207146896,Manheim,42071,Lancaster,0,0.00
+4207146992,Manor,42071,Lancaster,0,0.00
+4207147424,Marietta,42071,Lancaster,0,0.00
+4207147824,Martic,42071,Lancaster,0,0.00
+4207149728,Millersville,42071,Lancaster,0,0.00
+4207151656,Mount Joy,42071,Lancaster,0,0.00
+4207151664,Mount Joy,42071,Lancaster,1,0.40
+4207152016,Mountville,42071,Lancaster,0,0.00
+4207153696,New Holland,42071,Lancaster,0,0.00
+4207157848,Paradise,42071,Lancaster,0,0.00
+4207158840,Penn,42071,Lancaster,0,0.00
+4207159360,Pequea,42071,Lancaster,0,0.00
+4207162832,Providence,42071,Lancaster,0,0.00
+4207163064,Quarryville,42071,Lancaster,0,0.00
+4207163440,Rapho,42071,Lancaster,1,0.40
+4207167096,Sadsbury,42071,Lancaster,0,0.00
+4207167568,Salisbury,42071,Lancaster,0,0.00
+4207174712,Strasburg,42071,Lancaster,0,0.00
+4207174720,Strasburg,42071,Lancaster,0,0.00
+4207176400,Terre Hill,42071,Lancaster,0,0.00
+4207179080,Upper Leacock,42071,Lancaster,0,0.00
+4207181168,Warwick,42071,Lancaster,0,0.00
+4207182728,West Cocalico,42071,Lancaster,0,0.00
+4207182816,West Donegal,42071,Lancaster,0,0.00
+4207182824,West Earl,42071,Lancaster,0,0.00
+4207183152,West Hempfield,42071,Lancaster,0,0.00
+4207183256,West Lampeter,42071,Lancaster,0,0.00
+4209906824,Blain,42099,Perry,0,0.00
+4209907040,Bloomfield,42099,Perry,2,0.80
+4209910008,Buffalo,42099,Perry,0,0.00
+4209911416,Carroll,42099,Perry,4,1.60
+4209912360,Centre,42099,Perry,1,0.40
+4209920240,Duncannon,42099,Perry,0,0.00
+4209931440,Greenwood,42099,Perry,1,0.40
+4209936000,Howe,42099,Perry,0,0.00
+4209937440,Jackson,42099,Perry,0,0.00
+4209938616,Juniata,42099,Perry,0,0.00
+4209941272,Landisburg,42099,Perry,0,0.00
+4209943976,Liverpool,42099,Perry,0,0.00
+4209943968,Liverpool,42099,Perry,0,0.00
+4209947968,Marysville,42099,Perry,1,0.40
+4209949632,Miller,42099,Perry,0,0.00
+4209949720,Millerstown,42099,Perry,1,0.40
+4209953320,New Buffalo,42099,Perry,0,0.00
+4209953968,Newport,42099,Perry,0,0.00
+4209954968,Northeast Madison,42099,Perry,0,0.00
+4209956728,Oliver,42099,Perry,0,0.00
+4209958856,Penn,42099,Perry,0,0.00
+4209966976,Rye,42099,Perry,1,0.40
+4209968032,Saville,42099,Perry,2,0.80
+4209972624,Southwest Madison,42099,Perry,2,0.80
+4209972848,Spring,42099,Perry,3,1.20
+4209976920,Toboyne,42099,Perry,0,0.00
+4209977960,Tuscarora,42099,Perry,0,0.00
+4209978184,Tyrone,42099,Perry,1,0.40
+4209981640,Watts,42099,Perry,0,0.00
+4209984368,Wheatfield,42099,Perry,0,0.00
+4213311432,Carroll,42133,York,7,2.80
+4213312584,Chanceford,42133,York,0,0.00
+4213314832,Codorus,42133,York,0,0.00
+4213315656,Conewago,42133,York,1,0.40
+4213317416,Cross Roads,42133,York,0,0.00
+4213318072,Dallastown,42133,York,0,0.00
+4213318800,Delta,42133,York,0,0.00
+4213319208,Dillsburg,42133,York,2,0.80
+4213319704,Dover,42133,York,1,0.40
+4213319696,Dover,42133,York,1,0.40
+4213321296,East Hopewell,42133,York,0,0.00
+4213321464,East Manchester,42133,York,1,0.40
+4213321728,East Prospect,42133,York,0,0.00
+4213324936,Fairview,42133,York,8,3.20
+4213325408,Fawn,42133,York,0,0.00
+4213325416,Fawn Grove,42133,York,0,0.00
+4213325584,Felton,42133,York,0,0.00
+4213327480,Franklin,42133,York,3,1.20
+4213327576,Franklintown,42133,York,0,0.00
+4213329760,Glen Rock,42133,York,0,0.00
+4213330016,Goldsboro,42133,York,0,0.00
+4213332056,Hallam,42133,York,0,0.00
+4213332448,Hanover,42133,York,2,0.80
+4213333624,Heidelberg,42133,York,0,0.00
+4213333728,Hellam,42133,York,0,0.00
+4213335704,Hopewell,42133,York,0,0.00
+4213337488,Jackson,42133,York,0,0.00
+4213337640,Jacobus,42133,York,0,0.00
+4213337944,Jefferson,42133,York,0,0.00
+4213342968,Lewisberry,42133,York,0,0.00
+4213344416,Loganville,42133,York,0,0.00
+4213344872,Lower Chanceford,42133,York,0,0.00
+4213345152,Lower Windsor,42133,York,0,0.00
+4213346864,Manchester,42133,York,0,0.00
+4213346872,Manchester,42133,York,1,0.40
+4213346904,Manheim,42133,York,0,0.00
+4213350328,Monaghan,42133,York,0,0.00
+4213352056,Mount Wolf,42133,York,0,0.00
+4213353568,New Freedom,42133,York,0,0.00
+4213354056,New Salem,42133,York,0,0.00
+4213353224,Newberry,42133,York,0,0.00
+4213354904,North Codorus,42133,York,0,0.00
+4213355112,North Hopewell,42133,York,1,0.40
+4213355608,North York,42133,York,0,0.00
+4213357872,Paradise,42133,York,0,0.00
+4213358560,Peach Bottom,42133,York,0,0.00
+4213358888,Penn,42133,York,0,0.00
+4213363288,Railroad,42133,York,0,0.00
+4213363840,Red Lion,42133,York,0,0.00
+4213369360,Seven Valleys,42133,York,0,0.00
+4213370576,Shrewsbury,42133,York,0,0.00
+4213370568,Shrewsbury,42133,York,0,0.00
+4213373168,Spring Garden,42133,York,0,0.00
+4213373192,Spring Grove,42133,York,0,0.00
+4213372992,Springettsbury,42133,York,0,0.00
+4213373096,Springfield,42133,York,0,0.00
+4213374104,Stewartstown,42133,York,0,0.00
+4213381056,Warrington,42133,York,1,0.40
+4213381352,Washington,42133,York,1,0.40
+4213382200,Wellsville,42133,York,0,0.00
+4213383432,West Manchester,42133,York,1,0.40
+4213383440,West Manheim,42133,York,0,0.00
+4213384288,West York,42133,York,0,0.00
+4213385728,Windsor,42133,York,0,0.00
+4213385736,Windsor,42133,York,0,0.00
+4213385872,Winterstown,42133,York,0,0.00
+4213386640,Wrightsville,42133,York,0,0.00
+4213387040,Yoe,42133,York,0,0.00
+4213387048,York,42133,York,0,0.00
+4213387056,York,42133,York,0,0.00
+4213387080,York Haven,42133,York,0,0.00
+4213387064,Yorkana,42133,York,0,0.00

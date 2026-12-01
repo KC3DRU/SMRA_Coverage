@@ -1,0 +1,58 @@
+<?xml version="1.0" ?>
+<QRZDatabase version="1.34">
+ <Callsign>
+  <call>W1TEST</call>
+  <xref>W1TEST</xref>
+  <aliases>N1TEST</aliases>
+  <dxcc>291</dxcc>
+  <fname>ALEX Q</fname>
+  <name>EXAMPLE</name>
+  <addr1>123 MAIN ST APT 4B</addr1>
+  <addr2>FREDERICK</addr2>
+  <state>MD</state>
+  <zip>21701</zip>
+  <country>United States</country>
+  <ccode>291</ccode>
+  <lat>39.41426</lat>
+  <lon>-77.41054</lon>
+  <grid>FN18dq</grid>
+  <county>Frederick</county>
+  <fips>24021</fips>
+  <land>USA</land>
+  <efdate>2018-04-12</efdate>
+  <expdate>2028-04-12</expdate>
+  <p_call>KE3ABC</p_call>
+  <class>E</class>
+  <codes>HAI</codes>
+  <qslmgr>NONE</qslmgr>
+  <email>alex@example.invalid</email>
+  <url>https://www.qrz.com/db/w1test</url>
+  <u_views>4112</u_views>
+  <bio>2048/2024-06-01</bio>
+  <biodate>2024-06-01</biodate>
+  <image>https://files.qrz.com/q/w1test/w1test.jpg</image>
+  <serial>99001</serial>
+  <moddate>2025-08-14 15:03:22</moddate>
+  <MSA>47890</MSA>
+  <AreaCode>301</AreaCode>
+  <TimeZone>Eastern</TimeZone>
+  <GMTOffset>-5</GMTOffset>
+  <DST>Y</DST>
+  <eqsl>1</eqsl>
+  <mqsl>1</mqsl>
+  <lotw>1</lotw>
+  <cqzone>4</cqzone>
+  <ituzone>8</ituzone>
+  <geoloc>user</geoloc>
+  <attn>ALEX W1TEST</attn>
+  <nickname>TESTY</nickname>
+  <name_fmt>ALEX "TESTY" EXAMPLE</name_fmt>
+  <born>1970</born>
+ </Callsign>
+ <Session>
+  <Key>deadbeefdeadbeefdeadbeefdeadbeef</Key>
+  <Count>123</Count>
+  <SubExp>Wed Jan 1 12:34:03 2031</SubExp>
+  <GMTime>Wed Nov 25 20:04:26 2026</GMTime>
+ </Session>
+</QRZDatabase>
